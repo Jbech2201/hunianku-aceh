@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HunianKu Aceh — Marketplace Kos & Rumah Sewa (Prototype)</title>
+<style>
+:root{--ink:#14302c;--muted:#5d7571;--teal:#0f766e;--teal2:#14b8a6;--gold:#c98a1b;--goldl:#f6e7c1;--bg:#fbf9f4;--card:#fff;--line:#e4ded0;--red:#b3402f;--r:14px;--sh:0 4px 18px rgba(20,48,44,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5em}
+a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.demo-bar{background:var(--goldl);color:#6b4a07;font-size:13px;text-align:center;padding:6px 12px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+.logo{font:700 20px Georgia,serif;color:var(--teal);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo svg{width:28px;height:28px}
+nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+nav a{padding:8px 11px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:14px}
+nav a:hover{background:#eef6f4}nav a.on{background:var(--teal);color:#fff}
+.badge{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--gold);color:#fff;font-size:11px;text-align:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;padding:6px 11px;cursor:pointer;font-weight:600;font-size:13px}
+.lang button.on{background:var(--teal);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--teal);background:var(--teal);color:#fff;padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.alt{background:#fff;color:var(--teal)}.btn.gold{background:var(--gold);border-color:var(--gold)}
+.btn.red{background:var(--red);border-color:var(--red)}.btn.sm{padding:5px 11px;font-size:13px}
+.hero{background:linear-gradient(135deg,#0b5c55,#0f766e 55%,#14b8a6);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;opacity:.13;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><path d='M30 4l26 26-26 26L4 30z' fill='none' stroke='white' stroke-width='2'/><path d='M30 17l13 13-13 13-13-13z' fill='none' stroke='white' stroke-width='1.5'/></svg>")}
+.hero .wrap{position:relative;padding:54px 18px 60px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(30px,4.4vw,48px)}.hero p{max-width:520px;opacity:.95;font-size:16px}
+.qs{background:#fff;color:var(--ink);padding:20px;border-radius:var(--r);box-shadow:var(--sh);display:grid;gap:12px}
+.qs h3{margin:0;font-size:18px}
+label.f{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+input,select,textarea{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal2);border-color:transparent}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+section.blk{padding:40px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:18px;flex-wrap:wrap}.sec-h h2{margin:0;font-size:28px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.step b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--goldl);color:var(--gold);margin-bottom:8px}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}.stats div{font-size:13px;opacity:.9}.stats b{display:block;font:700 28px Georgia,serif}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh)}
+.card .im{position:relative;aspect-ratio:16/10;background:#ddd;cursor:pointer}.card .im img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.93);color:var(--teal);font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.sim{position:absolute;bottom:8px;left:8px;background:rgba(20,48,44,.78);color:#fff;font-size:10.5px;padding:2px 7px;border-radius:6px}
+.card .bd{padding:14px;display:grid;gap:8px;flex:1}.card h3{font-size:18px;margin:0}
+.loc{color:var(--muted);font-size:13px}.price{font:700 19px Georgia,serif;color:var(--teal)}.price small{font:400 12px system-ui;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chip{background:#eef6f4;color:var(--teal);font-size:12px;padding:2px 9px;border-radius:999px}
+.chip.g{background:var(--goldl);color:#7a5408}.chip.r{background:#fbe6e1;color:var(--red)}.chip.x{background:#eee;color:#555}
+.acts{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}
+.ic{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;cursor:pointer;font-size:13px}.ic.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:22px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px}
+.panel.sticky{position:sticky;top:78px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.fgrid label{display:flex;gap:6px;align-items:center;font-size:13px}.fgrid input{width:auto}
+.mapbox svg{width:100%;height:auto;background:#e7f3f1;border-radius:12px}
+.pin{cursor:pointer}.pin:hover circle{r:9}
+#map{height:410px;border-radius:12px;background:#e7f3f1;z-index:0;position:relative}
+.mapbox .leaflet-container{font:inherit;border-radius:12px}
+.rate{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink)}
+.stars{color:#d8d2c2;letter-spacing:2px}.stars .filled,.stars .on{color:var(--gold)}
+.st{background:none;border:0;cursor:pointer;font-size:24px;color:#d8d2c2;padding:0 3px}.st.on{color:var(--gold)}
+.rs{display:flex;align-items:center;gap:8px}
+.empty{padding:34px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--r)}
+.note{font-size:12.5px;color:#6b4a07;background:var(--goldl);padding:8px 12px;border-radius:10px}
+.note.ok{background:#e4f4ef;color:#0b5c55}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}th{background:#f2efe6;font-size:13px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+.best{background:#e4f4ef;font-weight:700}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;cursor:pointer;font-weight:600}.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.res{background:linear-gradient(160deg,#0b5c55,#0f766e);color:#fff;border-radius:var(--r);padding:20px;display:grid;gap:10px}
+.res .big{font:700 32px Georgia,serif}.res .row{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:6px}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:rgba(255,255,255,.2)}.bar i{display:block}
+.modal{position:fixed;inset:0;background:rgba(10,30,27,.6);z-index:50;display:grid;place-items:center;padding:14px;overflow:auto}
+.sheet{background:#fff;border-radius:18px;max-width:860px;width:100%;max-height:92vh;overflow:auto;position:relative;padding:0}
+.sheet .pad{padding:20px}.sheet .x{position:absolute;right:12px;top:10px;z-index:2;border:0;background:rgba(255,255,255,.92);width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
+.sheet .hero-im{aspect-ratio:16/7;width:100%;object-fit:cover;display:block;border-radius:18px 18px 0 0}
+.dgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.err{color:var(--red);font-size:13px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;z-index:80;font-size:14px;box-shadow:var(--sh)}
+footer{background:#0e2926;color:#c9dcd8;padding:28px 0;margin-top:30px;font-size:13px}
+.cta{background:linear-gradient(120deg,var(--gold),#e0a93b);color:#3b2703;border-radius:var(--r);padding:26px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.cta h3{margin:0}
+@media(max-width:860px){.hero .wrap,.layout,.calc,.dgrid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.panel.sticky{position:static}nav{order:3;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap}}
+@media(max-width:480px){.steps,.grid3{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+<div class="demo-bar" data-i18n="demoBar"></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home"><svg viewBox="0 0 32 32"><path d="M4 15 16 4l12 11v13H4z" fill="#0f766e"/><path d="M16 11l5 5-5 5-5-5z" fill="#f6e7c1"/></svg>HunianKu Aceh</a>
+  <nav id="nav">
+    <a href="#home" data-v="home" data-i18n="nHome"></a>
+    <a href="#cari" data-v="cari" data-i18n="nSearch"></a>
+    <a href="#rekom" data-v="rekom" data-i18n="nRec"></a>
+    <a href="#kalkulator" data-v="kalkulator" data-i18n="nCalc"></a>
+    <a href="#favorit" data-v="favorit"><span data-i18n="nFav"></span><span class="badge" id="bFav">0</span></a>
+    <a href="#dashboard" data-v="dashboard" data-i18n="nDash"></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="id">ID</button><button data-lang="en">EN</button></div>
+</div></header>
+
+<main>
+<!-- HOME -->
+<div id="v-home">
+  <section class="hero"><div class="wrap">
+    <div>
+      <h1 data-i18n="heroH"></h1>
+      <p data-i18n="heroP"></p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <form class="qs" id="qs">
+      <h3 data-i18n="qsH"></h3>
+      <label class="f"><span data-i18n="lWil"></span><select id="qsWil"></select></label>
+      <label class="f"><span data-i18n="lTipe"></span><select id="qsTipe"></select></label>
+      <label class="f"><span data-i18n="lMaxBudget"></span><input type="number" id="qsMax" min="0" step="50000" placeholder="1000000"></label>
+      <button class="btn" data-i18n="btnFind"></button>
+    </form>
+  </div></section>
+  <section class="blk"><div class="wrap">
+    <div class="sec-h"><h2 data-i18n="howH"></h2></div>
+    <div class="steps">
+      <div class="step"><b>1</b><h3 data-i18n="s1h"></h3><span data-i18n="s1p"></span></div>
+      <div class="step"><b>2</b><h3 data-i18n="s2h"></h3><span data-i18n="s2p"></span></div>
+      <div class="step"><b>3</b><h3 data-i18n="s3h"></h3><span data-i18n="s3p"></span></div>
+      <div class="step"><b>4</b><h3 data-i18n="s4h"></h3><span data-i18n="s4p"></span></div>
+    </div>
+  </div></section>
+  <section class="blk" style="padding-top:0"><div class="wrap">
+    <div class="sec-h"><h2 data-i18n="featH"></h2><a class="btn alt sm" href="#cari" data-i18n="seeAll"></a></div>
+    <div class="cards" id="featured"></div>
+  </div></section>
+  <section class="blk" style="padding-top:0"><div class="wrap">
+    <div class="cta"><div><h3 data-i18n="ctaH"></h3><span data-i18n="ctaP"></span></div><a class="btn" href="#dashboard" data-i18n="ctaB"></a></div>
+  </div></section>
+</div>
+
+<!-- CARI -->
+<div id="v-cari" hidden><section class="blk"><div class="wrap">
+  <div class="sec-h"><h2 data-i18n="nSearch"></h2><span id="count" class="loc"></span></div>
+  <div class="layout">
+    <aside class="panel sticky">
+      <label class="f"><span data-i18n="lSearch"></span><input id="fQ" type="search" data-i18n-ph="phSearch"></label>
+      <label class="f"><span data-i18n="lWil"></span><select id="fWil"></select></label>
+      <label class="f"><span data-i18n="lTipe"></span><select id="fTipe"></select></label>
+      <div class="grid2">
+        <label class="f"><span data-i18n="lMin"></span><input id="fMin" type="number" min="0" step="50000"></label>
+        <label class="f"><span data-i18n="lMax"></span><input id="fMax" type="number" min="0" step="50000"></label>
+      </div>
+      <div><div class="loc" style="font-weight:600;margin-bottom:4px" data-i18n="lFas"></div><div class="fgrid" id="fFas"></div></div>
+      <label style="display:flex;gap:6px;align-items:center;font-size:13px"><input id="fAvail" type="checkbox" style="width:auto"><span data-i18n="lAvail"></span></label>
+      <label class="f"><span data-i18n="lSort"></span><select id="fSort"></select></label>
+      <button class="btn alt sm" data-act="clearF" data-i18n="btnReset"></button>
+    </aside>
+    <div style="display:grid;gap:18px">
+      <details class="panel mapbox" open><summary style="cursor:pointer;font-weight:700" data-i18n="mapH"></summary><div id="map"></div><div class="chips" id="mapLegend" style="margin-top:8px"></div><div class="note" data-i18n="mapNote"></div></details>
+      <div class="cards" id="results"></div>
+    </div>
+  </div>
+</div></section></div>
+
+<!-- REKOM -->
+<div id="v-rekom" hidden><section class="blk"><div class="wrap">
+  <div class="sec-h"><h2 data-i18n="recH"></h2></div>
+  <div class="layout">
+    <form class="panel" id="recForm">
+      <p class="loc" style="margin:0" data-i18n="recP"></p>
+      <label class="f"><span data-i18n="lBudget"></span><input id="rBudget" type="number" min="0" step="50000" value="900000" required></label>
+      <label class="f"><span data-i18n="lWil"></span><select id="rWil"></select></label>
+      <label class="f"><span data-i18n="lTipe"></span><select id="rTipe"></select></label>
+      <label class="f"><span data-i18n="lPeople"></span><input id="rPpl" type="number" min="1" max="10" value="1"></label>
+      <div><div class="loc" style="font-weight:600;margin-bottom:4px" data-i18n="lNeed"></div><div class="fgrid" id="rFas"></div></div>
+      <button class="btn" data-i18n="btnRec"></button>
+    </form>
+    <div id="recOut"></div>
+  </div>
+</div></section></div>
+
+<!-- KALKULATOR -->
+<div id="v-kalkulator" hidden><section class="blk"><div class="wrap">
+  <div class="sec-h"><h2 data-i18n="calcH"></h2></div>
+  <div class="calc">
+    <div class="panel">
+      <label class="f"><span data-i18n="cListing"></span><select id="cL"></select></label>
+      <div class="grid2">
+        <label class="f"><span data-i18n="cRent"></span><input id="cRent" type="number" min="0" step="10000"></label>
+        <label class="f"><span data-i18n="cDur"></span><input id="cDur" type="number" min="1" max="36"></label>
+        <label class="f"><span data-i18n="cPpl"></span><input id="cPpl" type="number" min="1" max="10"></label>
+        <label class="f"><span data-i18n="cDep"></span><input id="cDep" type="number" min="0" max="6" step="0.5"></label>
+        <label class="f"><span data-i18n="cUtil"></span><input id="cUtil" type="number" min="0" step="10000"></label>
+        <label class="f"><span data-i18n="cAdm"></span><input id="cAdm" type="number" min="0" step="10000"></label>
+        <label class="f"><span data-i18n="cOther"></span><input id="cOther" type="number" min="0" step="10000"></label>
+      </div>
+      <div class="note" data-i18n="calcNote"></div>
+    </div>
+    <div class="res" id="calcOut"></div>
+  </div>
+</div></section></div>
+
+<!-- FAVORIT -->
+<div id="v-favorit" hidden><section class="blk"><div class="wrap">
+  <div class="sec-h"><h2 data-i18n="nFav"></h2></div><div class="cards" id="favList"></div>
+</div></section></div>
+
+<!-- DASHBOARD -->
+<div id="v-dashboard" hidden><section class="blk"><div class="wrap">
+  <div class="sec-h"><h2 data-i18n="dashH"></h2>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn alt sm" data-act="export" data-i18n="btnExport"></button><button class="btn red sm" data-act="reset" data-i18n="btnResetData"></button></div></div>
+  <div class="note ok" style="margin-bottom:14px" data-i18n="dashNote"></div>
+  <div class="tabs" id="dTabs"></div><div id="dBody"></div>
+</div></section></div>
+</main>
+
+<footer><div class="wrap"><b>HunianKu Aceh</b> — <span data-i18n="footP"></span></div></footer>
+
+<div class="modal" id="modal" hidden><div class="sheet" role="dialog" aria-modal="true"><button class="x" data-act="close" aria-label="Close">×</button><div id="mbody"></div></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+'use strict';
+/* ===== util ===== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp '+Math.round(+n||0).toLocaleString('id-ID');
+const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const uid=p=>p+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);
+const today=()=>new Date().toISOString().slice(0,10);
+const mem={};
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}},del(k){try{localStorage.removeItem(k)}catch(e){delete mem[k]}}};
+
+/* ===== constants ===== */
+const WIL=['Banda Aceh','Aceh Besar','Sabang','Lhokseumawe','Aceh Tengah'];
+const TIPE=['kosPutri','kosPutra','kosPasutri','rumah','paviliun'];
+const FAS=['wifi','ac','kmdalam','kasur','lemari','furnitur','dapur','parkirMotor','parkirMobil','laundry','listrikAir','cctv','mushola'];
+const ATR=['noSmoking','curfew','noPets','guestLimited','familyOk','marriageProof'];
+const AVAIL=['tersedia','terbatas','penuh'];
+
+
+/* ===== i18n ===== */
+const I={id:{
+demoBar:'⚠ PROTOTYPE DEMO — seluruh hunian, harga, kontak, dan data pemilik adalah data SIMULASI. Nama wilayah nyata, detail hunian fiktif & belum diverifikasi.',
+nHome:'Beranda',nSearch:'Cari Hunian',nRec:'Rekomendasi',nCalc:'Kalkulator',nFav:'Favorit',nDash:'Dashboard Pemilik',
+heroH:'Temukan kos & rumah sewa di Aceh, tanpa ribet.',heroP:'Lihat harga, fasilitas, dan aturan hunian di Banda Aceh, Aceh Besar, Sabang, Lhokseumawe, dan Aceh Tengah. Hitung biaya sebenarnya sebelum survei.',
+qsH:'Cari cepat',lWil:'Wilayah',lTipe:'Tipe hunian',lMaxBudget:'Budget maksimal / bulan (Rp)',btnFind:'Cari hunian',
+howH:'Cara kerja',s1h:'Cari & filter',s1p:'Saring berdasarkan wilayah, tipe, harga, dan fasilitas.',s2h:'Simpan & nilai',s2p:'Favoritkan hunian dan beri rating dari pengalamanmu.',s3h:'Hitung biaya',s3p:'Estimasi biaya awal, bulanan, dan total sewa.',s4h:'Ajukan survei',s4p:'Kirim permintaan survei atau hubungi pemilik (mode demo).',
+featH:'Hunian pilihan (contoh)',seeAll:'Lihat semua',ctaH:'Punya kos atau rumah untuk disewakan?',ctaP:'Coba dashboard demo: tambah, ubah, dan hapus iklan hunian.',ctaB:'Buka dashboard',
+lSearch:'Kata kunci',phSearch:'nama, daerah, deskripsi…',lMin:'Harga min',lMax:'Harga maks',lFas:'Fasilitas',lAvail:'Hanya yang masih tersedia',lSort:'Urutkan',btnReset:'Reset filter',
+sNew:'Terbaru',sPA:'Harga termurah',sPD:'Harga termahal',sLuas:'Luas terbesar',sNama:'Nama A–Z',allWil:'Semua wilayah',allTipe:'Semua tipe',
+mapH:'Peta interaktif',mapNote:'Peta nyata (Leaflet + OpenStreetMap) dengan posisi perkiraan. Tautan Google Maps memberikan lokasi lebih detail.',
+count:'{n} hunian ditemukan',noRes:'Tidak ada hunian yang cocok. Coba longgarkan filter.',
+recH:'Rekomendasi hunian (rule-based)',recP:'Isi kebutuhanmu. Sistem menyaring dengan aturan sederhana (budget, wilayah, tipe, kapasitas, ketersediaan) lalu memberi skor fasilitas.',lBudget:'Budget maksimal / bulan (Rp)',lPeople:'Jumlah penghuni',lNeed:'Fasilitas yang dibutuhkan',btnRec:'Tampilkan rekomendasi',
+recNone:'Belum ada hunian yang memenuhi syarat wajib. Saran: naikkan budget ±20% ({b}) atau pilih "Semua wilayah".',recWhy:'Alasan',recMatch:'Sesuai',recMiss:'Belum ada',recScore:'Skor',recFill:'Isi form lalu klik "Tampilkan rekomendasi".',
+calcH:'Kalkulator estimasi biaya sewa',cListing:'Pilih hunian (opsional)',cManual:'— Input manual —',cRent:'Sewa / bulan (Rp)',cDur:'Durasi (bulan)',cPpl:'Jumlah penghuni',cDep:'Deposit (× sewa)',cUtil:'Listrik & air / bulan (Rp)',cAdm:'Biaya admin sekali bayar (Rp)',cOther:'Biaya lain / bulan (Rp)',
+calcNote:'Semua angka adalah estimasi simulasi. Biaya nyata ditentukan pemilik.',rUp:'Biaya awal (bulan 1 + deposit + admin)',rMonth:'Biaya bulanan',rTotal:'Total selama durasi (tanpa deposit)',rPer:'Per orang / bulan',rDepRef:'Deposit (umumnya dapat dikembalikan, sesuai kesepakatan)',rRent:'Sewa',rUtil:'Listrik/air',rOth:'Lain-lain',
+
+favEmpty:'Belum ada favorit. Tekan ♡ pada hunian untuk menyimpannya.',
+dashH:'Dashboard demo (CRUD)',dashNote:'Perubahan disimpan di localStorage browser ini saja. Tidak ada login & backend — ini hanya simulasi pengelolaan data.',
+tListing:'Hunian',tOwner:'Pemilik',tInq:'Permintaan survei',btnAdd:'+ Tambah',btnEdit:'Ubah',btnDel:'Hapus',btnSave:'Simpan',btnCancel:'Batal',btnExport:'Ekspor JSON',btnResetData:'Reset data demo',
+delAsk:'Hapus "{n}"? Tindakan ini tidak bisa dibatalkan.',ownerUsed:'Pemilik masih dipakai oleh {n} hunian. Pindahkan/hapus hunian dulu.',resetAsk:'Kembalikan semua data demo ke kondisi awal? Favorit, itinerary & permintaan survei juga dihapus.',
+fNama:'Nama',fArea:'Daerah/kelurahan',fAlamat:'Alamat',fMaps:'Tautan Google Maps (opsional)',fHarga:'Harga / bulan (Rp)',fDepo:'Deposit (× sewa)',fLuas:'Luas (m²)',fKap:'Kapasitas (orang)',fAvail:'Ketersediaan',fOwner:'Pemilik',fFas:'Fasilitas',fAtr:'Aturan',fDesc:'Deskripsi',fImg:'URL gambar (kosong = ilustrasi otomatis)',fVer:'Status verifikasi',fKontak:'Kontak (simulasi)',fJenis:'Jenis pemilik',
+vNone:'Belum diverifikasi',vDemo:'Terverifikasi (demo)',errReq:'Nama wajib diisi.',errPrice:'Harga harus lebih dari 0.',errCap:'Kapasitas minimal 1.',errMaps:'Tautan Maps harus diawali https://',
+dSaved:'Tersimpan.',dDel:'Terhapus.',dReset:'Data demo dikembalikan.',
+detail:'Detail',favAdd:'♡ Favorit',favOn:'♥ Favorit',
+perMonth:'/ bulan',simData:'Data simulasi',verDemo:'Verifikasi demo',verNone:'Belum diverifikasi',
+dOwner:'Pemilik',dContact:'Kontak (simulasi)',dDeposit:'Deposit',dSize:'Luas',dCap:'Kapasitas',dAddr:'Alamat (simulasi)',dRules:'Aturan hunian',dFacil:'Fasilitas',dMaps:'Buka di Google Maps',dWA:'💬 WhatsApp pemilik (demo)',dCalc:'Hitung biaya',noneRules:'Tidak ada aturan khusus tercatat.',
+svH:'Ajukan survei (simulasi)',svName:'Nama kamu',svDate:'Tanggal survei',svPpl:'Jumlah penghuni',svNote:'Catatan',svBtn:'Kirim permintaan',svOk:'Permintaan survei tersimpan (lokal).',svErrName:'Nama & tanggal wajib diisi.',
+ rtTitle:'Rating & ulasan',rtAvg:'Rata-rata',rtCount:'{n} ulasan',noRating:'Belum ada rating',rtSubmit:'Beri rating kamu',rtStars:'Bintang (klik untuk memilih)',rtName:'Nama (opsional)',rtNote:'Komentar (opsional)',rtBtn:'Kirim rating',rtOk:'Rating tersimpan.',rtErr:'Pilih bintang dulu.',
+waH:'WhatsApp — mode demo',waP:'Nomor di bawah adalah SIMULASI dan tidak ditautkan agar tidak menghubungi orang sungguhan. Pratinjau pesan:',waOpen:'Buka WhatsApp (tanpa nomor)',waCopy:'Salin pesan',waCopied:'Pesan disalin.',waMsg:'Halo, saya tertarik dengan "{n}" ({w}). Apakah masih tersedia?',
+stN:'Hunian',stW:'Wilayah',stO:'Pemilik',
+st_baru:'Baru',st_dijadwalkan:'Dijadwalkan',st_selesai:'Selesai',st_batal:'Batal',iDeleted:'(hunian dihapus)',iNone:'Belum ada permintaan survei.',
+a_tersedia:'Tersedia',a_terbatas:'Terbatas',a_penuh:'Penuh',
+footP:'Prototype pembelajaran. Tanpa backend, tanpa login. Data, kontak, dan rating bersifat simulasi. Verifikasi hunian pada produk nyata harus dilakukan operator.',
+j_perorangan:'Perorangan',j_badan:'Badan usaha',
+t_kosPutri:'Kos Putri',t_kosPutra:'Kos Putra',t_kosPasutri:'Kos Pasutri',t_rumah:'Rumah Sewa',t_paviliun:'Paviliun',
+f_wifi:'WiFi',f_ac:'AC',f_kmdalam:'Kamar mandi dalam',f_kasur:'Kasur',f_lemari:'Lemari',f_furnitur:'Furnitur lengkap',f_dapur:'Dapur',f_parkirMotor:'Parkir motor',f_parkirMobil:'Parkir mobil',f_laundry:'Laundry',f_listrikAir:'Listrik & air termasuk',f_cctv:'CCTV',f_mushola:'Mushola',
+r_noSmoking:'Dilarang merokok di kamar',r_curfew:'Jam malam (±22.00)',r_noPets:'Tidak boleh hewan peliharaan',r_guestLimited:'Tamu dibatasi',r_familyOk:'Boleh keluarga',r_marriageProof:'Wajib bukti nikah (pasutri)',
+
+},en:{
+demoBar:'⚠ DEMO PROTOTYPE — all listings, prices, contacts and owner data are SIMULATED. Place names are real; listing details are fictional and unverified.',
+nHome:'Home',nSearch:'Browse',nRec:'Recommend',nCalc:'Calculator',nFav:'Favorites',nDash:'Owner Dashboard',
+heroH:'Find a kos or rental house in Aceh, hassle-free.',heroP:'See prices, facilities and house rules in Banda Aceh, Aceh Besar, Sabang, Lhokseumawe and Central Aceh. Know the real cost before you visit.',
+qsH:'Quick search',lWil:'Region',lTipe:'Property type',lMaxBudget:'Max budget / month (Rp)',btnFind:'Find places',
+howH:'How it works',s1h:'Search & filter',s1p:'Filter by region, type, price and facilities.',s2h:'Save & rate',s2p:'Favorite places and rate them from your experience.',s3h:'Estimate cost',s3p:'Estimate upfront, monthly and total rent.',s4h:'Request a visit',s4p:'Send a survey request or contact the owner (demo mode).',
+featH:'Featured places (samples)',seeAll:'See all',ctaH:'Have a kos or house to rent out?',ctaP:'Try the demo dashboard: add, edit and delete listings.',ctaB:'Open dashboard',
+lSearch:'Keyword',phSearch:'name, area, description…',lMin:'Min price',lMax:'Max price',lFas:'Facilities',lAvail:'Only available places',lSort:'Sort by',btnReset:'Reset filters',
+sNew:'Newest',sPA:'Price: low to high',sPD:'Price: high to low',sLuas:'Largest area',sNama:'Name A–Z',allWil:'All regions',allTipe:'All types',
+mapH:'Interactive map',mapNote:'Real map (Leaflet + OpenStreetMap) with approximate positions. The Google Maps link gives more detailed directions.',
+count:'{n} places found',noRes:'No matching places. Try loosening the filters.',
+recH:'Recommendations (rule-based)',recP:'Tell us what you need. A simple rule engine filters by budget, region, type, capacity and availability, then scores facilities.',lBudget:'Max budget / month (Rp)',lPeople:'Number of occupants',lNeed:'Required facilities',btnRec:'Show recommendations',
+recNone:'No place meets the hard requirements. Tip: raise the budget by ~20% ({b}) or choose "All regions".',recWhy:'Why',recMatch:'Matches',recMiss:'Missing',recScore:'Score',recFill:'Fill the form, then click "Show recommendations".',
+calcH:'Rent cost estimator',cListing:'Pick a place (optional)',cManual:'— Manual input —',cRent:'Rent / month (Rp)',cDur:'Duration (months)',cPpl:'Occupants',cDep:'Deposit (× rent)',cUtil:'Utilities / month (Rp)',cAdm:'One-time admin fee (Rp)',cOther:'Other costs / month (Rp)',
+calcNote:'All figures are simulated estimates. Real costs are set by the owner.',rUp:'Upfront (month 1 + deposit + admin)',rMonth:'Monthly cost',rTotal:'Total over duration (excl. deposit)',rPer:'Per person / month',rDepRef:'Deposit (usually refundable, per agreement)',rRent:'Rent',rUtil:'Utilities',rOth:'Other',
+
+favEmpty:'No favorites yet. Press ♡ on a place to save it.',
+dashH:'Demo dashboard (CRUD)',dashNote:'Changes are stored in this browser\'s localStorage only. No login, no backend — a data-management simulation.',
+tListing:'Listings',tOwner:'Owners',tInq:'Visit requests',btnAdd:'+ Add',btnEdit:'Edit',btnDel:'Delete',btnSave:'Save',btnCancel:'Cancel',btnExport:'Export JSON',btnResetData:'Reset demo data',
+delAsk:'Delete "{n}"? This cannot be undone.',ownerUsed:'Owner is still used by {n} listing(s). Reassign/delete them first.',resetAsk:'Restore all demo data to its initial state? Favorites, ratings and visit requests are cleared too.',
+fNama:'Name',fArea:'Area/neighborhood',fAlamat:'Address',fMaps:'Google Maps link (optional)',fHarga:'Price / month (Rp)',fDepo:'Deposit (× rent)',fLuas:'Area (m²)',fKap:'Capacity (people)',fAvail:'Availability',fOwner:'Owner',fFas:'Facilities',fAtr:'House rules',fDesc:'Description',fImg:'Image URL (empty = auto illustration)',fVer:'Verification status',fKontak:'Contact (simulated)',fJenis:'Owner type',
+vNone:'Not verified',vDemo:'Verified (demo)',errReq:'Name is required.',errPrice:'Price must be greater than 0.',errCap:'Capacity must be at least 1.',errMaps:'Maps link must start with https://',
+dSaved:'Saved.',dDel:'Deleted.',dReset:'Demo data restored.',
+detail:'Details',favAdd:'♡ Favorite',favOn:'♥ Favorited',
+perMonth:'/ month',simData:'Simulated data',verDemo:'Demo verified',verNone:'Not verified',
+dOwner:'Owner',dContact:'Contact (simulated)',dDeposit:'Deposit',dSize:'Area',dCap:'Capacity',dAddr:'Address (simulated)',dRules:'House rules',dFacil:'Facilities',dMaps:'Open in Google Maps',dWA:'💬 WhatsApp owner (demo)',dCalc:'Estimate cost',noneRules:'No special rules recorded.',
+svH:'Request a visit (simulated)',svName:'Your name',svDate:'Visit date',svPpl:'Occupants',svNote:'Notes',svBtn:'Send request',svOk:'Visit request saved (locally).',svErrName:'Name and date are required.', rtTitle:'Rating & reviews',rtAvg:'Average',rtCount:'{n} reviews',noRating:'No ratings yet',rtSubmit:'Rate this place',rtStars:'Stars (click to choose)',rtName:'Name (optional)',rtNote:'Comment (optional)',rtBtn:'Submit rating',rtOk:'Rating saved.',rtErr:'Pick a star rating first.',
+waH:'WhatsApp — demo mode',waP:'The number below is SIMULATED and deliberately not linked, so no real person is contacted. Message preview:',waOpen:'Open WhatsApp (no number)',waCopy:'Copy message',waCopied:'Message copied.',waMsg:'Hello, I\'m interested in "{n}" ({w}). Is it still available?',
+stN:'Listings',stW:'Regions',stO:'Owners',
+st_baru:'New',st_dijadwalkan:'Scheduled',st_selesai:'Done',st_batal:'Cancelled',iDeleted:'(listing deleted)',iNone:'No visit requests yet.',
+a_tersedia:'Available',a_terbatas:'Limited',a_penuh:'Full',
+footP:'Learning prototype. No backend, no login. Data, contacts and ratings are simulated. In a real product, listing verification must be done by an operator.',
+j_perorangan:'Individual',j_badan:'Company',
+t_kosPutri:'Women\'s Kos',t_kosPutra:'Men\'s Kos',t_kosPasutri:'Couples\' Kos',t_rumah:'House for Rent',t_paviliun:'Pavilion',
+f_wifi:'WiFi',f_ac:'A/C',f_kmdalam:'Private bathroom',f_kasur:'Bed',f_lemari:'Wardrobe',f_furnitur:'Fully furnished',f_dapur:'Kitchen',f_parkirMotor:'Motorbike parking',f_parkirMobil:'Car parking',f_laundry:'Laundry',f_listrikAir:'Utilities included',f_cctv:'CCTV',f_mushola:'Prayer room',
+r_noSmoking:'No smoking in rooms',r_curfew:'Curfew (~10 PM)',r_noPets:'No pets',r_guestLimited:'Limited guests',r_familyOk:'Families welcome',r_marriageProof:'Marriage proof required (couples)',
+
+}};
+
+/* ===== seed ===== */
+const SEED_O=[
+ {id:'P1',nama:'Bu Cut (contoh)',jenis:'perorangan',kontak:'0812-0000-0001'},
+ {id:'P2',nama:'Pak Teuku (contoh)',jenis:'perorangan',kontak:'0812-0000-0002'},
+ {id:'P3',nama:'Ibu Nurul (contoh)',jenis:'perorangan',kontak:'0812-0000-0003'},
+ {id:'P4',nama:'CV Hunian Contoh',jenis:'badan',kontak:'0812-0000-0004'},
+ {id:'P5',nama:'Pak Ridwan (contoh)',jenis:'perorangan',kontak:'0812-0000-0005'}];
+const L=(id,nama,tipe,wil,area,harga,dep,luas,kap,fas,atr,av,po,de,en,tgl,geo)=>({id,nama,tipe,wilayah:wil,area,alamat:area+', '+wil+', Aceh (alamat simulasi)',mapsUrl:'',hargaPerBulan:harga,depositBulan:dep,luasM2:luas,kapasitas:kap,fasilitas:fas,aturan:atr,ketersediaan:av,pemilikId:po,deskripsi:{id:de,en},imageUrl:'',statusVerifikasi:'belum',dibuat:tgl,geo});
+const SEED_L=()=>[
+L('L01','Kos Putri Seulanga','kosPutri','Banda Aceh','Kopelma Darussalam',650000,1,12,1,['wifi','kasur','lemari','mushola','cctv','laundry','parkirMotor'],['noSmoking','curfew','guestLimited'],'tersedia','P1','Kamar kos putri dekat area kampus, lingkungan tenang, ada mushola kecil di lantai dasar.','Women-only room near the campus area, quiet neighborhood, small prayer room on the ground floor.','2026-10-02',[5.568,95.346]),
+L('L02','Kos Putra Lampineung Residence','kosPutra','Banda Aceh','Lampineung',850000,1,16,1,['wifi','ac','kmdalam','kasur','lemari','parkirMotor','listrikAir','cctv'],['noSmoking','guestLimited'],'tersedia','P2','Kamar ber-AC dengan kamar mandi dalam, listrik dan air sudah termasuk.','A/C room with private bathroom, utilities included.','2026-10-10',[5.532,95.325]),
+L('L03','Kos Putri Ulee Kareng Asri','kosPutri','Banda Aceh','Ulee Kareng',500000,1,9,1,['kasur','lemari','mushola','parkirMotor'],['curfew','noSmoking'],'terbatas','P1','Kos sederhana dan hemat, tersisa sedikit kamar.','Simple budget kos, only a few rooms left.','2026-09-21',[5.560,95.350]),
+L('L04','Kos Pasutri Neusu Jaya','kosPasutri','Banda Aceh','Neusu Jaya',1100000,2,20,2,['ac','kmdalam','kasur','lemari','wifi','parkirMotor','dapur'],['marriageProof','noSmoking'],'tersedia','P3','Kamar luas untuk pasangan menikah, dilengkapi dapur bersama.','Spacious room for married couples with a shared kitchen.','2026-10-18',[5.543,95.315]),
+L('L05','Rumah Sewa Ulee Kareng 3 KT','rumah','Banda Aceh','Ulee Kareng',2500000,2,72,6,['kmdalam','dapur','parkirMobil','parkirMotor','wifi'],['familyOk','noSmoking'],'tersedia','P4','Rumah 3 kamar tidur untuk keluarga kecil, halaman dan carport muat satu mobil.','3-bedroom house for a small family, yard and carport for one car.','2026-10-25',[5.562,95.352]),
+L('L06','Paviliun Lambaro Mungil','paviliun','Aceh Besar','Lambaro',1200000,1,30,3,['kmdalam','dapur','parkirMotor','wifi'],['familyOk'],'tersedia','P3','Paviliun terpisah dengan akses jalan utama, cocok untuk pasangan atau keluarga kecil.','Detached pavilion near the main road, good for couples or small families.','2026-09-30',[5.505,95.335]),
+L('L07','Kos Putra Indrapuri Hemat','kosPutra','Aceh Besar','Indrapuri',400000,1,9,1,['kasur','lemari','parkirMotor'],['noSmoking','curfew'],'tersedia','P2','Kos hemat untuk pekerja atau mahasiswa, area tenang.','Budget kos for workers or students, quiet area.','2026-08-15',[5.440,95.510]),
+L('L08','Rumah Sewa Lhoknga Dekat Pantai','rumah','Aceh Besar','Lhoknga',1800000,2,60,5,['kmdalam','dapur','parkirMotor','parkirMobil','furnitur'],['familyOk'],'terbatas','P4','Rumah berperabot dengan suasana dekat pantai.','Furnished house with a beach-side atmosphere.','2026-10-05',[5.460,95.250]),
+L('L09','Kos Putri Sabang Kota Atas','kosPutri','Sabang','Kota Atas',550000,1,12,1,['wifi','kasur','lemari','mushola','laundry'],['curfew','noSmoking','guestLimited'],'tersedia','P5','Kos putri di pusat kota Sabang, mudah ke pelabuhan dan pasar.','Women\'s kos in central Sabang, close to the port and market.','2026-09-12',[5.893,95.318]),
+L('L10','Rumah Sewa Iboih Panorama','rumah','Sabang','Iboih',3000000,2,80,4,['furnitur','ac','kmdalam','dapur','parkirMotor','wifi'],['familyOk','noSmoking'],'tersedia','P5','Rumah berperabot lengkap dengan pemandangan laut, cocok untuk sewa jangka menengah.','Fully furnished house with sea views, suited to medium-term rental.','2026-10-28',[5.885,95.270]),
+L('L11','Kos Putra Banda Sakti','kosPutra','Lhokseumawe','Banda Sakti',500000,1,10,1,['wifi','kasur','lemari','parkirMotor','cctv'],['noSmoking','guestLimited'],'tersedia','P2','Kos putra dekat pusat kota Lhokseumawe dengan CCTV.','Men\'s kos near central Lhokseumawe with CCTV.','2026-09-05',[5.133,97.130]),
+L('L12','Kos Pasutri Muara Dua','kosPasutri','Lhokseumawe','Muara Dua',900000,1,18,2,['ac','kmdalam','kasur','lemari','wifi','parkirMotor','listrikAir'],['marriageProof','noSmoking'],'tersedia','P3','Kamar pasutri dengan AC dan kamar mandi dalam, listrik & air termasuk.','Couples\' room with A/C and private bathroom, utilities included.','2026-10-14',[5.130,97.145]),
+L('L13','Rumah Sewa Bebesen Danau','rumah','Aceh Tengah','Bebesen',2200000,2,90,6,['kmdalam','dapur','parkirMobil','parkirMotor','furnitur'],['familyOk'],'tersedia','P4','Rumah luas berperabot di dataran tinggi, udara sejuk.','Spacious furnished house in the highlands with cool air.','2026-10-20',[4.635,96.845]),
+L('L14','Kos Putri Takengon Blang Kolak','kosPutri','Aceh Tengah','Blang Kolak',450000,1,9,1,['kasur','lemari','mushola','laundry','parkirMotor'],['curfew','noSmoking'],'penuh','P1','Kos putri nyaman di Takengon, saat ini penuh.','Comfortable women\'s kos in Takengon, currently full.','2026-08-28',[4.590,96.855])];
+
+/* ===== state ===== */
+const load=(k,d)=>{try{const v=ls.get('hk_'+k);return v?JSON.parse(v):d}catch(e){return d}};
+const DB={listings:load('listings',SEED_L()),owners:load('owners',SEED_O.map(o=>({...o}))),fav:load('fav',[]),inq:load('inq',[]),ratings:load('ratings',[]),cfg:load('cfg',{lang:'id',calc:null})};
+const persist=k=>ls.set('hk_'+k,JSON.stringify(DB[k]));
+let lang=DB.cfg.lang==='en'?'en':'id';
+const t=(k,v)=>{let s=(I[lang][k]??I.id[k]??k);if(v)for(const x in v)s=s.replace('{'+x+'}',v[x]);return s};
+const txt=x=>typeof x==='string'?x:(x&&(x[lang]||x.id))||'';
+let F={q:'',wil:'',tipe:'',min:'',max:'',fas:[],avail:false,sort:'new'};
+let dTab='listing';
+const getL=id=>DB.listings.find(x=>x.id===id),getO=id=>DB.owners.find(x=>x.id===id);
+
+/* ===== images ===== */
+function art(l){
+  if(l.imageUrl&&/^(https?:\/\/|data:image\/)/i.test(l.imageUrl))return l.imageUrl;
+  const h=hash(l.id),P={kosPutri:['#f6d5e0','#b84a73'],kosPutra:['#cfe3f7','#2f6fb0'],kosPasutri:['#f7e6c4','#c98a1b'],rumah:['#d3efe3','#0f766e'],paviliun:['#e4dcf5','#6b4fb3']}[l.tipe]||['#ddd','#555'];
+  const big=l.tipe==='rumah'||l.tipe==='paviliun',bx=120+(h%40),bw=360-(h%40);let w='';
+  const rows=big?1:2,cols=big?3:4;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)w+=`<rect x="${bx+30+c*(bw-60)/cols}" y="${200+r*70}" width="${(bw-60)/cols-18}" height="42" rx="4" fill="#fff" opacity=".9"/>`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect width="640" height="400" fill="url(#g)"/><circle cx="${520-(h%60)}" cy="70" r="34" fill="#f2c14e"/><rect y="330" width="640" height="70" fill="#8fbf9f"/><rect x="${bx}" y="${big?190:140}" width="${bw}" height="${big?140:190}" fill="${P[1]}"/><polygon points="${bx-18},${big?190:140} ${bx+bw/2},${big?110:70} ${bx+bw+18},${big?190:140}" fill="#14302c"/>${w}<rect x="${bx+bw/2-22}" y="270" width="44" height="60" rx="4" fill="#14302c"/><g fill="#2e7d5b"><circle cx="70" cy="320" r="34"/><circle cx="580" cy="325" r="30"/></g><g fill="#c98a1b">${[...Array(16)].map((_,i)=>`<path d="M${i*40+20} 372l8 8-8 8-8-8z"/>`).join('')}</g></svg>`;
+  return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
+}
+const mapsLink=l=>/^https:\/\//i.test(l.mapsUrl||'')?l.mapsUrl:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l.area+', '+l.wilayah+', Aceh');
+/* ratings */
+function avgRating(id){const rs=DB.ratings.filter(r=>r.listingId===id);if(!rs.length)return{avg:0,count:0};return{avg:rs.reduce((s,r)=>s+r.bintang,0)/rs.length,count:rs.length}}
+function starsHtml(v){const r=Math.round(+v||0);return [1,2,3,4,5].map(i=>`<span class="${i<=r?'filled':''}">★</span>`).join('')}
+function ratingEl(l){const {avg,count}=avgRating(l.id);return avg?`${starsHtml(avg)} <span class="loc">${avg.toFixed(1)} (${count})</span>`:`<span class="loc">${esc(t('noRating'))}</span>`}
+function ratingSummary(l){const {avg,count}=avgRating(l.id);return `<div class="rs"><span class="stars">${starsHtml(avg)}</span> <b>${avg?avg.toFixed(1):'—'}</b> <span class="loc">${count?t('rtCount',{n:count}):esc(t('noRating'))}</span></div>`}
+
+/* ===== i18n apply ===== */
+function applyI18n(){
+  document.documentElement.lang=lang;
+  $$('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
+  $$('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+  $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  buildSelects();
+}
+function opts(arr,lab,sel,allKey){return (allKey?`<option value="">${esc(t(allKey))}</option>`:'')+arr.map(v=>`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(lab(v))}</option>`).join('')}
+function checks(name,arr,lab,on){return arr.map(v=>`<label><input type="checkbox" data-grp="${name}" value="${v}"${on.includes(v)?' checked':''}>${esc(lab(v))}</label>`).join('')}
+function buildSelects(){
+  const keepQ={w:$('#qsWil').value,t:$('#qsTipe').value};
+  $('#qsWil').innerHTML=opts(WIL,x=>x,keepQ.w,'allWil');$('#qsTipe').innerHTML=opts(TIPE,x=>t('t_'+x),keepQ.t,'allTipe');
+  $('#fWil').innerHTML=opts(WIL,x=>x,F.wil,'allWil');$('#fTipe').innerHTML=opts(TIPE,x=>t('t_'+x),F.tipe,'allTipe');
+  $('#fSort').innerHTML=[['new','sNew'],['pa','sPA'],['pd','sPD'],['luas','sLuas'],['nama','sNama']].map(([v,k])=>`<option value="${v}"${F.sort===v?' selected':''}>${esc(t(k))}</option>`).join('');
+  $('#fFas').innerHTML=checks('fFas',FAS,x=>t('f_'+x),F.fas);
+  const rW=$('#rWil').value,rT=$('#rTipe').value,rF=$$('#rFas input:checked').map(i=>i.value);
+  $('#rWil').innerHTML=opts(WIL,x=>x,rW,'allWil');$('#rTipe').innerHTML=opts(TIPE,x=>t('t_'+x),rT,'allTipe');
+  $('#rFas').innerHTML=checks('rFas',FAS,x=>t('f_'+x),rF);
+  $('#fQ').value=F.q;$('#fMin').value=F.min;$('#fMax').value=F.max;$('#fAvail').checked=F.avail;
+}
+
+/* ===== filtering ===== */
+function filtered(){
+  const q=F.q.trim().toLowerCase();
+  let r=DB.listings.filter(l=>{
+    if(F.wil&&l.wilayah!==F.wil)return false;if(F.tipe&&l.tipe!==F.tipe)return false;
+    if(F.min!==''&&l.hargaPerBulan<+F.min)return false;if(F.max!==''&&l.hargaPerBulan>+F.max)return false;
+    if(F.avail&&l.ketersediaan==='penuh')return false;
+    if(!F.fas.every(f=>l.fasilitas.includes(f)))return false;
+    if(q&&!(l.nama+' '+l.area+' '+l.alamat+' '+l.wilayah+' '+txt(l.deskripsi)+' '+t('t_'+l.tipe)).toLowerCase().includes(q))return false;
+    return true});
+  const S={new:(a,b)=>(b.dibuat||'').localeCompare(a.dibuat||''),pa:(a,b)=>a.hargaPerBulan-b.hargaPerBulan,pd:(a,b)=>b.hargaPerBulan-a.hargaPerBulan,luas:(a,b)=>b.luasM2-a.luasM2,nama:(a,b)=>a.nama.localeCompare(b.nama)};
+  return r.sort(S[F.sort]||S.new);
+}
+
+/* ===== card ===== */
+function card(l){
+  const fav=DB.fav.some(f=>f.itemId===l.id);
+  return `<article class="card"><div class="im" data-act="detail" data-id="${esc(l.id)}"><img loading="lazy" src="${art(l)}" alt="${esc(l.nama)}"><span class="tag">${esc(t('t_'+l.tipe))}</span><span class="sim">${esc(t('simData'))}</span></div>
+  <div class="bd"><h3>${esc(l.nama)}</h3><div class="loc">📍 ${esc(l.area)}, ${esc(l.wilayah)}</div>
+  <div class="price">${rp(l.hargaPerBulan)} <small>${esc(t('perMonth'))}</small></div>
+  <div class="rate">${ratingEl(l)}</div>
+  <div class="chips"><span class="chip ${l.ketersediaan==='tersedia'?'':l.ketersediaan==='terbatas'?'g':'r'}">${esc(t('a_'+l.ketersediaan))}</span>${l.fasilitas.slice(0,3).map(f=>`<span class="chip">${esc(t('f_'+f))}</span>`).join('')}${l.fasilitas.length>3?`<span class="chip x">+${l.fasilitas.length-3}</span>`:''}</div>
+  <div class="acts"><button class="btn sm" data-act="detail" data-id="${esc(l.id)}">${esc(t('detail'))}</button><button class="ic${fav?' on':''}" data-act="fav" data-id="${esc(l.id)}">${esc(t(fav?'favOn':'favAdd'))}</button></div></div></article>`;
+}
+
+/* ===== map ===== */
+let mapObj=null,markerLayer=null;
+const MAPCOL={kosPutri:'#b84a73',kosPutra:'#2f6fb0',kosPasutri:'#c98a1b',rumah:'#0f766e',paviliun:'#6b4fb3'};
+function initMap(){
+  if(mapObj)return;
+  if(typeof L==='undefined'){$('#map').innerHTML='<div class="note">Peta membutuhkan koneksi internet (Leaflet + OpenStreetMap).</div>';return}
+  mapObj=L.map('map',{scrollWheelZoom:false}).setView([5.4,95.5],8);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(mapObj);
+  markerLayer=L.layerGroup().addTo(mapObj);
+  renderLegend();
+}
+const geo=l=>Array.isArray(l.geo)?l.geo:[5.4,95.5];
+function renderLegend(){$('#mapLegend').innerHTML=TIPE.map(x=>`<span class="chip" style="border-left:10px solid ${MAPCOL[x]}">${esc(t('t_'+x))}</span>`).join('')}
+function renderMap(list){
+  initMap();if(!markerLayer)return;markerLayer.clearLayers();renderLegend();
+  list.forEach(l=>{
+    const m=L.circleMarker(geo(l),{radius:8,color:'#fff',weight:2,fillColor:MAPCOL[l.tipe]||'#555',fillOpacity:.95});
+    m.bindPopup(`<div style="min-width:150px"><b>${esc(l.nama)}</b><br>${rp(l.hargaPerBulan)}<br>${ratingEl(l)}<br><button class="btn sm" data-act="detail" data-id="${esc(l.id)}">${esc(t('detail'))}</button></div>`);
+    m.on('click',()=>detail(l.id));
+    m.addTo(markerLayer);
+  });
+  if(list.length){try{mapObj.fitBounds(markerLayer.getBounds(),{padding:[34,34],maxZoom:11})}catch(_){}}else{mapObj.setView([5.4,95.5],8)}
+}
+
+/* ===== views ===== */
+const R={};
+R.home=()=>{
+  $('#stats').innerHTML=`<div><b>${DB.listings.length}</b>${esc(t('stN'))}</div><div><b>${WIL.length}</b>${esc(t('stW'))}</div><div><b>${DB.owners.length}</b>${esc(t('stO'))}</div>`;
+  $('#featured').innerHTML=DB.listings.filter(l=>l.ketersediaan==='tersedia').slice(0,3).map(card).join('');
+};
+R.cari=()=>{
+  const r=filtered();$('#count').textContent=t('count',{n:r.length});renderMap(r);
+  $('#results').innerHTML=r.length?r.map(card).join(''):`<div class="empty" style="grid-column:1/-1">${esc(t('noRes'))}</div>`;
+};
+R.favorit=()=>{
+  const items=DB.fav.map(f=>getL(f.itemId)).filter(Boolean);
+  $('#favList').innerHTML=items.length?items.map(card).join(''):`<div class="empty" style="grid-column:1/-1">${esc(t('favEmpty'))}</div>`;
+};
+
+R.rekom=()=>{if(!$('#recOut').innerHTML.trim())$('#recOut').innerHTML=`<div class="empty">${esc(t('recFill'))}</div>`};
+function recommend(){
+  const b=+$('#rBudget').value||0,w=$('#rWil').value,ty=$('#rTipe').value,p=+$('#rPpl').value||1,need=$$('#rFas input:checked').map(i=>i.value);
+  const res=DB.listings.filter(l=>l.hargaPerBulan<=b&&(!w||l.wilayah===w)&&(!ty||l.tipe===ty)&&l.kapasitas>=p&&l.ketersediaan!=='penuh').map(l=>{
+    const m=need.filter(f=>l.fasilitas.includes(f)),x=need.filter(f=>!l.fasilitas.includes(f));
+    let s=m.length*2-x.length;const why=[];
+    if(l.hargaPerBulan<=b*.8){s+=1;why.push(t('perMonth')+' ≤ 80% budget')}
+    if(l.ketersediaan==='tersedia'){s+=1;why.push(t('a_tersedia'))}
+    return {l,s,m,x,why}}).sort((a,c)=>c.s-a.s||a.l.hargaPerBulan-c.l.hargaPerBulan);
+  $('#recOut').innerHTML=res.length?`<div class="cards">${res.map(r=>`<div style="display:grid;gap:8px">${card(r.l)}<div class="note ok"><b>${esc(t('recScore'))}: ${r.s}</b><br>${esc(t('recMatch'))}: ${r.m.map(f=>esc(t('f_'+f))).join(', ')||'—'}<br>${esc(t('recMiss'))}: ${r.x.map(f=>esc(t('f_'+f))).join(', ')||'—'}${r.why.length?'<br>'+esc(t('recWhy'))+': '+esc(r.why.join(', ')):''}</div></div>`).join('')}</div>`:`<div class="empty">${esc(t('recNone',{b:rp(b*1.2)}))}</div>`;
+}
+
+/* calculator */
+function calcState(){return DB.cfg.calc||(DB.cfg.calc={lid:'',rent:800000,dur:6,ppl:1,dep:1,util:0,adm:0,oth:0})}
+function calcFill(){
+  const c=calcState();
+  $('#cL').innerHTML=`<option value="">${esc(t('cManual'))}</option>`+DB.listings.map(l=>`<option value="${esc(l.id)}"${c.lid===l.id?' selected':''}>${esc(l.nama)} — ${rp(l.hargaPerBulan)}</option>`).join('');
+  $('#cRent').value=c.rent;$('#cDur').value=c.dur;$('#cPpl').value=c.ppl;$('#cDep').value=c.dep;$('#cUtil').value=c.util;$('#cAdm').value=c.adm;$('#cOther').value=c.oth;calcOut();
+}
+function calcOut(){
+  const c=calcState();
+  c.lid=$('#cL').value;c.rent=+$('#cRent').value||0;c.dur=Math.max(1,+$('#cDur').value||1);c.ppl=Math.max(1,+$('#cPpl').value||1);c.dep=+$('#cDep').value||0;c.util=+$('#cUtil').value||0;c.adm=+$('#cAdm').value||0;c.oth=+$('#cOther').value||0;
+  persist('cfg');
+  const dep=c.rent*c.dep,month=c.rent+c.util+c.oth,up=c.rent+dep+c.adm,total=month*c.dur+c.adm,per=month/c.ppl,sum=c.rent+c.util+c.oth||1;
+  $('#calcOut').innerHTML=`<div>${esc(t('rUp'))}</div><div class="big" id="oUp">${rp(up)}</div>
+  <div class="row"><span>${esc(t('rMonth'))}</span><b id="oMonth">${rp(month)}</b></div>
+  <div class="row"><span>${esc(t('rTotal'))}</span><b id="oTotal">${rp(total)}</b></div>
+  <div class="row"><span>${esc(t('rPer'))}</span><b id="oPer">${rp(per)}</b></div>
+  <div class="row"><span>${esc(t('rDepRef'))}</span><b id="oDep">${rp(dep)}</b></div>
+  <div class="bar"><i style="width:${c.rent/sum*100}%;background:#f2c14e"></i><i style="width:${c.util/sum*100}%;background:#9be7dc"></i><i style="width:${c.oth/sum*100}%;background:#fff"></i></div>
+  <small>■ ${esc(t('rRent'))} &nbsp; ■ ${esc(t('rUtil'))} &nbsp; ■ ${esc(t('rOth'))}</small>`;
+}
+function calcPick(id){
+  const l=getL(id),c=calcState();c.lid=id||'';
+  if(l){c.rent=l.hargaPerBulan;c.dep=l.depositBulan;c.util=l.fasilitas.includes('listrikAir')?0:150000;c.adm=0;c.oth=0;c.ppl=1}
+  persist('cfg');calcFill();
+}
+R.kalkulator=calcFill;
+
+/* ===== dashboard ===== */
+R.dashboard=()=>{
+  $('#dTabs').innerHTML=[['listing','tListing'],['owner','tOwner'],['inq','tInq']].map(([k,l])=>`<button class="${dTab===k?'on':''}" data-act="tab" data-id="${k}">${esc(t(l))}</button>`).join('');
+  let h='';
+  if(dTab==='listing')h=`<p><button class="btn sm" data-act="add-l">${esc(t('btnAdd'))}</button></p><div class="scroll"><table><thead><tr><th>${esc(t('fNama'))}</th><th>${esc(t('lTipe'))}</th><th>${esc(t('lWil'))}</th><th>${esc(t('fHarga'))}</th><th>${esc(t('fAvail'))}</th><th></th></tr></thead><tbody>${DB.listings.map(l=>`<tr><td>${esc(l.nama)}</td><td>${esc(t('t_'+l.tipe))}</td><td>${esc(l.wilayah)}</td><td>${rp(l.hargaPerBulan)}</td><td>${esc(t('a_'+l.ketersediaan))}</td><td style="white-space:nowrap"><button class="btn alt sm" data-act="edit-l" data-id="${esc(l.id)}">${esc(t('btnEdit'))}</button> <button class="btn red sm" data-act="del-l" data-id="${esc(l.id)}">${esc(t('btnDel'))}</button></td></tr>`).join('')}</tbody></table></div>`;
+  if(dTab==='owner')h=`<p><button class="btn sm" data-act="add-o">${esc(t('btnAdd'))}</button></p><div class="scroll"><table><thead><tr><th>${esc(t('fNama'))}</th><th>${esc(t('fJenis'))}</th><th>${esc(t('fKontak'))}</th><th>${esc(t('tListing'))}</th><th></th></tr></thead><tbody>${DB.owners.map(o=>`<tr><td>${esc(o.nama)}</td><td>${esc(t('j_'+o.jenis))}</td><td>${esc(o.kontak)} <span class="chip g">sim</span></td><td>${DB.listings.filter(l=>l.pemilikId===o.id).length}</td><td style="white-space:nowrap"><button class="btn alt sm" data-act="edit-o" data-id="${esc(o.id)}">${esc(t('btnEdit'))}</button> <button class="btn red sm" data-act="del-o" data-id="${esc(o.id)}">${esc(t('btnDel'))}</button></td></tr>`).join('')}</tbody></table></div>`;
+  if(dTab==='inq')h=DB.inq.length?`<div class="scroll"><table><thead><tr><th>${esc(t('tListing'))}</th><th>${esc(t('svName'))}</th><th>${esc(t('svDate'))}</th><th>${esc(t('svPpl'))}</th><th>${esc(t('svNote'))}</th><th>Status</th><th></th></tr></thead><tbody>${DB.inq.map(q=>{const l=getL(q.listingId);return `<tr><td>${l?esc(l.nama):esc(t('iDeleted'))}</td><td>${esc(q.nama)}</td><td>${esc(q.tanggalSurvei)}</td><td>${esc(q.jumlahPenghuni)}</td><td>${esc(q.catatan)}</td><td><select data-inq="${esc(q.id)}">${['baru','dijadwalkan','selesai','batal'].map(s=>`<option value="${s}"${q.status===s?' selected':''}>${esc(t('st_'+s))}</option>`).join('')}</select></td><td><button class="btn red sm" data-act="del-q" data-id="${esc(q.id)}">${esc(t('btnDel'))}</button></td></tr>`}).join('')}</tbody></table></div>`:`<div class="empty">${esc(t('iNone'))}</div>`;
+  $('#dBody').innerHTML=h;
+};
+function fld(label,input){return `<label class="f"><span>${esc(label)}</span>${input}</label>`}
+function listingForm(l){
+  const d=l||{nama:'',tipe:'kosPutri',wilayah:'Banda Aceh',area:'',alamat:'',mapsUrl:'',hargaPerBulan:'',depositBulan:1,luasM2:10,kapasitas:1,ketersediaan:'tersedia',pemilikId:DB.owners[0]?.id||'',fasilitas:[],aturan:[],deskripsi:'',imageUrl:'',statusVerifikasi:'belum'};
+  openModal(`<form class="pad" id="lForm" data-id="${esc(l?l.id:'')}" style="display:grid;gap:10px"><h3>${esc(t(l?'btnEdit':'btnAdd'))} — ${esc(t('tListing'))}</h3>
+  ${fld(t('fNama'),`<input name="nama" value="${esc(d.nama)}" required>`)}
+  <div class="grid2">${fld(t('lTipe'),`<select name="tipe">${opts(TIPE,x=>t('t_'+x),d.tipe)}</select>`)}${fld(t('lWil'),`<select name="wilayah">${opts(WIL,x=>x,d.wilayah)}</select>`)}
+  ${fld(t('fArea'),`<input name="area" value="${esc(d.area)}">`)}${fld(t('fOwner'),`<select name="pemilikId">${opts(DB.owners.map(o=>o.id),id=>getO(id).nama,d.pemilikId)}</select>`)}
+  ${fld(t('fHarga'),`<input name="hargaPerBulan" type="number" min="0" value="${esc(d.hargaPerBulan)}">`)}${fld(t('fDepo'),`<input name="depositBulan" type="number" min="0" step="0.5" value="${esc(d.depositBulan)}">`)}
+  ${fld(t('fLuas'),`<input name="luasM2" type="number" min="1" value="${esc(d.luasM2)}">`)}${fld(t('fKap'),`<input name="kapasitas" type="number" min="1" value="${esc(d.kapasitas)}">`)}
+  ${fld(t('fAvail'),`<select name="ketersediaan">${opts(AVAIL,x=>t('a_'+x),d.ketersediaan)}</select>`)}${fld(t('fVer'),`<select name="statusVerifikasi"><option value="belum"${d.statusVerifikasi==='belum'?' selected':''}>${esc(t('vNone'))}</option><option value="demo"${d.statusVerifikasi==='demo'?' selected':''}>${esc(t('vDemo'))}</option></select>`)}</div>
+  ${fld(t('fAlamat'),`<input name="alamat" value="${esc(d.alamat)}">`)}${fld(t('fMaps'),`<input name="mapsUrl" value="${esc(d.mapsUrl)}" placeholder="https://maps.google.com/...">`)}
+  <div><div class="loc" style="font-weight:600">${esc(t('fFas'))}</div><div class="fgrid">${checks('mf',FAS,x=>t('f_'+x),d.fasilitas)}</div></div>
+  <div><div class="loc" style="font-weight:600">${esc(t('fAtr'))}</div><div class="fgrid">${checks('ma',ATR,x=>t('r_'+x),d.aturan)}</div></div>
+  ${fld(t('fDesc'),`<textarea name="deskripsi" rows="3">${esc(txt(d.deskripsi))}</textarea>`)}${fld(t('fImg'),`<input name="imageUrl" value="${esc(d.imageUrl)}">`)}
+  <div class="err" id="fErr"></div><div style="display:flex;gap:8px"><button class="btn">${esc(t('btnSave'))}</button><button type="button" class="btn alt" data-act="close">${esc(t('btnCancel'))}</button></div></form>`);
+}
+function ownerForm(o){
+  const d=o||{nama:'',jenis:'perorangan',kontak:''};
+  openModal(`<form class="pad" id="oForm" data-id="${esc(o?o.id:'')}" style="display:grid;gap:10px"><h3>${esc(t(o?'btnEdit':'btnAdd'))} — ${esc(t('tOwner'))}</h3>
+  ${fld(t('fNama'),`<input name="nama" value="${esc(d.nama)}" required>`)}${fld(t('fJenis'),`<select name="jenis">${opts(['perorangan','badan'],x=>t('j_'+x),d.jenis)}</select>`)}${fld(t('fKontak'),`<input name="kontak" value="${esc(d.kontak)}" placeholder="0812-0000-0000">`)}
+  <div class="err" id="fErr"></div><div style="display:flex;gap:8px"><button class="btn">${esc(t('btnSave'))}</button><button type="button" class="btn alt" data-act="close">${esc(t('btnCancel'))}</button></div></form>`);
+}
+
+/* ===== modal / detail ===== */
+function openModal(h){$('#mbody').innerHTML=h;$('#modal').hidden=false;document.body.style.overflow='hidden'}
+function closeModal(){$('#modal').hidden=true;$('#mbody').innerHTML='';document.body.style.overflow=''}
+function confirmBox(msg,cb){openModal(`<div class="pad"><p>${esc(msg)}</p><div style="display:flex;gap:8px"><button class="btn red" id="cOk">${esc(t('btnDel'))}</button><button class="btn alt" data-act="close">${esc(t('btnCancel'))}</button></div></div>`);$('#cOk').onclick=()=>{closeModal();cb()}}
+function detail(id){
+  const l=getL(id);if(!l)return;const o=getO(l.pemilikId),fav=DB.fav.some(f=>f.itemId===id);
+  openModal(`<img class="hero-im" src="${art(l)}" alt="${esc(l.nama)}"><div class="pad"><div class="dgrid"><div style="display:grid;gap:10px">
+  <div class="chips"><span class="chip g">${esc(t('t_'+l.tipe))}</span><span class="chip ${l.ketersediaan==='tersedia'?'':l.ketersediaan==='terbatas'?'g':'r'}">${esc(t('a_'+l.ketersediaan))}</span><span class="chip x">${esc(t('simData'))}</span><span class="chip ${l.statusVerifikasi==='demo'?'g':'x'}">${esc(t(l.statusVerifikasi==='demo'?'verDemo':'verNone'))}</span></div>
+  <h2 style="margin:0">${esc(l.nama)}</h2><div class="price" style="font-size:24px">${rp(l.hargaPerBulan)} <small>${esc(t('perMonth'))}</small></div><p style="margin:0">${esc(txt(l.deskripsi))}</p>
+  <div><b>${esc(t('dFacil'))}</b><div class="chips" style="margin-top:4px">${l.fasilitas.map(f=>`<span class="chip">${esc(t('f_'+f))}</span>`).join('')||'—'}</div></div>
+  <div><b>${esc(t('dRules'))}</b><div class="chips" style="margin-top:4px">${l.aturan.map(f=>`<span class="chip g">${esc(t('r_'+f))}</span>`).join('')||`<span class="loc">${esc(t('noneRules'))}</span>`}</div></div>
+  <table><tbody><tr><th>${esc(t('dDeposit'))}</th><td>${l.depositBulan}× (${rp(l.depositBulan*l.hargaPerBulan)})</td></tr><tr><th>${esc(t('dSize'))}</th><td>${esc(l.luasM2)} m²</td></tr><tr><th>${esc(t('dCap'))}</th><td>${esc(l.kapasitas)}</td></tr><tr><th>${esc(t('dAddr'))}</th><td>${esc(l.alamat)}</td></tr><tr><th>${esc(t('dOwner'))}</th><td>${o?esc(o.nama):'—'}</td></tr><tr><th>${esc(t('dContact'))}</th><td>${o?esc(o.kontak):'—'}</td></tr></tbody></table>
+  <div class="acts"><a class="btn alt sm" target="_blank" rel="noopener" href="${esc(mapsLink(l))}">🗺 ${esc(t('dMaps'))}</a><button class="btn gold sm" data-act="wa" data-id="${esc(l.id)}">${esc(t('dWA'))}</button><button class="btn sm" data-act="calc" data-id="${esc(l.id)}">🧮 ${esc(t('dCalc'))}</button>
+  <button class="ic${fav?' on':''}" data-act="fav" data-id="${esc(l.id)}">${esc(t(fav?'favOn':'favAdd'))}</button></div></div>
+  <form class="panel" id="svForm" data-id="${esc(l.id)}"><h3 style="margin:0">${esc(t('svH'))}</h3>${fld(t('svName'),'<input name="nama" required>')}${fld(t('svDate'),`<input name="tgl" type="date" min="${today()}" required>`)}${fld(t('svPpl'),'<input name="ppl" type="number" min="1" value="1">')}${fld(t('svNote'),'<textarea name="cat" rows="2"></textarea>')}<div class="err" id="svErr"></div><button class="btn">${esc(t('svBtn'))}</button></form>
+  <div class="panel" style="margin-top:12px"><h3 style="margin:0">${esc(t('rtTitle'))}</h3>${ratingSummary(l)}<form id="rtForm" data-id="${esc(l.id)}" style="display:grid;gap:8px;margin-top:8px"><div class="loc" style="font-weight:600">${esc(t('rtStars'))}</div><div class="stars" id="rtStars">${[1,2,3,4,5].map(i=>`<button type="button" class="st" data-v="${i}">★</button>`).join('')}</div>${fld(t('rtName'),'<input name="nama">')}${fld(t('rtNote'),'<textarea name="cat" rows="2"></textarea>')}<button class="btn">${esc(t('rtBtn'))}</button></form></div></div></div>`);
+}
+function waDialog(id){
+  const l=getL(id),o=l&&getO(l.pemilikId);if(!l)return;const m=t('waMsg',{n:l.nama,w:l.wilayah});
+  openModal(`<div class="pad" style="display:grid;gap:10px"><h3>${esc(t('waH'))}</h3><p>${esc(t('waP'))}</p><div class="note">${esc(o?o.nama+' — '+o.kontak:'')} (simulasi)</div><textarea id="waTxt" rows="3" readonly>${esc(m)}</textarea><div class="acts"><a class="btn gold sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(m)}">${esc(t('waOpen'))}</a><button class="btn alt sm" data-act="copy">${esc(t('waCopy'))}</button><button class="btn alt sm" data-act="close">${esc(t('btnCancel'))}</button></div></div>`);
+}
+
+/* ===== toast ===== */
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2200)}
+
+/* ===== router ===== */
+const VIEWS=['home','cari','rekom','kalkulator','favorit','dashboard'];
+const cur=()=>{const v=(location.hash||'#home').slice(1).split('?')[0];return VIEWS.includes(v)?v:'home'};
+function render(){const v=cur();VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));R[v]&&R[v]();badges()}
+function badges(){$('#bFav').textContent=DB.fav.length}
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+
+/* ===== actions ===== */
+function toggleFav(id){const i=DB.fav.findIndex(f=>f.itemId===id);if(i>=0)DB.fav.splice(i,1);else DB.fav.push({id:uid('F'),itemId:id,tipeItem:'hunian',tanggalDitambahkan:new Date().toISOString()});persist('fav')}
+function syncBtns(){
+  $$('[data-act=fav]').forEach(b=>{const on=DB.fav.some(f=>f.itemId===b.dataset.id);b.classList.toggle('on',on);b.textContent=t(on?'favOn':'favAdd')});
+}
+document.addEventListener('click',e=>{
+  if(e.target.id==='modal'){closeModal();return}
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+  switch(a){
+    case 'close':closeModal();break;
+    case 'detail':detail(id);break;
+    case 'fav':toggleFav(id);syncBtns();badges();if(cur()==='favorit')R.favorit();break;
+    case 'wa':waDialog(id);break;
+    case 'copy':{const x=$('#waTxt');x.select();try{navigator.clipboard.writeText(x.value)}catch(_){document.execCommand&&document.execCommand('copy')}toast(t('waCopied'));break}
+    case 'calc':closeModal();DB.cfg.calc=calcState();calcPick(id);location.hash='#kalkulator';break;
+    case 'clearF':F={q:'',wil:'',tipe:'',min:'',max:'',fas:[],avail:false,sort:'new'};buildSelects();R.cari();break;
+    case 'tab':dTab=id;R.dashboard();break;
+    case 'add-l':listingForm();break;
+    case 'edit-l':listingForm(getL(id));break;
+    case 'del-l':{const l=getL(id);confirmBox(t('delAsk',{n:l.nama}),()=>{DB.listings=DB.listings.filter(x=>x.id!==id);DB.fav=DB.fav.filter(f=>f.itemId!==id);DB.ratings=DB.ratings.filter(r=>r.listingId!==id);['listings','fav','ratings'].forEach(persist);toast(t('dDel'));render()});break}
+    case 'add-o':ownerForm();break;
+    case 'edit-o':ownerForm(getO(id));break;
+    case 'del-o':{const n=DB.listings.filter(l=>l.pemilikId===id).length;if(n){toast(t('ownerUsed',{n}));break}confirmBox(t('delAsk',{n:getO(id).nama}),()=>{DB.owners=DB.owners.filter(o=>o.id!==id);persist('owners');toast(t('dDel'));render()});break}
+    case 'del-q':DB.inq=DB.inq.filter(q=>q.id!==id);persist('inq');toast(t('dDel'));R.dashboard();break;
+    case 'export':{const blob=new Blob([JSON.stringify({listings:DB.listings,owners:DB.owners,inq:DB.inq,ratings:DB.ratings},null,2)],{type:'application/json'});const u=URL.createObjectURL(blob),x=document.createElement('a');x.href=u;x.download='hunianku-demo.json';x.click();setTimeout(()=>URL.revokeObjectURL(u),500);break}
+    case 'reset':confirmBox(t('resetAsk'),()=>{['listings','owners','fav','inq','ratings','cfg'].forEach(k=>ls.del('hk_'+k));DB.listings=SEED_L();DB.owners=SEED_O.map(o=>({...o}));DB.fav=[];DB.inq=[];DB.ratings=[];DB.cfg={lang,calc:null};persist('cfg');toast(t('dReset'));render()});break;
+  }
+});
+const lb=e=>e.target.closest('[data-lang]');
+document.addEventListener('click',e=>{const b=lb(e);if(!b)return;lang=b.dataset.lang;DB.cfg.lang=lang;persist('cfg');applyI18n();render()});
+document.addEventListener('click',e=>{const st=e.target.closest('#rtStars .st');if(!st)return;$$('#rtStars .st').forEach(b=>b.classList.toggle('on',b===st))});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* filters */
+const upd=()=>R.cari();
+$('#fQ').addEventListener('input',e=>{F.q=e.target.value;upd()});
+$('#fWil').addEventListener('change',e=>{F.wil=e.target.value;upd()});
+$('#fTipe').addEventListener('change',e=>{F.tipe=e.target.value;upd()});
+$('#fMin').addEventListener('input',e=>{F.min=e.target.value;upd()});
+$('#fMax').addEventListener('input',e=>{F.max=e.target.value;upd()});
+$('#fSort').addEventListener('change',e=>{F.sort=e.target.value;upd()});
+$('#fAvail').addEventListener('change',e=>{F.avail=e.target.checked;upd()});
+$('#fFas').addEventListener('change',()=>{F.fas=$$('#fFas input:checked').map(i=>i.value);upd()});
+$('#qs').addEventListener('submit',e=>{e.preventDefault();F={q:'',wil:$('#qsWil').value,tipe:$('#qsTipe').value,min:'',max:$('#qsMax').value,fas:[],avail:false,sort:'new'};buildSelects();location.hash='#cari';render()});
+$('#recForm').addEventListener('submit',e=>{e.preventDefault();recommend()});
+['cL'].forEach(i=>$('#'+i).addEventListener('change',e=>calcPick(e.target.value)));
+['cRent','cDur','cPpl','cDep','cUtil','cAdm','cOther'].forEach(i=>$('#'+i).addEventListener('input',calcOut));
+document.addEventListener('change',e=>{const s=e.target.closest('[data-inq]');if(!s)return;const q=DB.inq.find(x=>x.id===s.dataset.inq);if(q){q.status=s.value;persist('inq');toast(t('dSaved'))}});
+
+/* forms (modal) */
+document.addEventListener('submit',e=>{
+  const f=e.target;
+  if(f.id==='svForm'){
+    e.preventDefault();const d=new FormData(f);
+    if(!String(d.get('nama')).trim()||!d.get('tgl')){$('#svErr').textContent=t('svErrName');return}
+    DB.inq.unshift({id:uid('Q'),listingId:f.dataset.id,nama:String(d.get('nama')).trim(),tanggalSurvei:d.get('tgl'),jumlahPenghuni:Math.max(1,+d.get('ppl')||1),catatan:String(d.get('cat')).trim(),status:'baru',dibuat:new Date().toISOString()});
+    persist('inq');toast(t('svOk'));closeModal();
+  }
+  if(f.id==='rtForm'){
+    e.preventDefault();const st=$('#rtStars .st.on');
+    if(!st){toast(t('rtErr'));return}
+    const d=new FormData(f);
+    DB.ratings.push({id:uid('R'),listingId:f.dataset.id,bintang:+st.dataset.v,nama:String(d.get('nama')).trim(),catatan:String(d.get('cat')).trim(),dibuat:new Date().toISOString()});
+    persist('ratings');toast(t('rtOk'));closeModal();
+  }
+  if(f.id==='lForm'){
+    e.preventDefault();const d=new FormData(f),err=m=>{$('#fErr').textContent=m};
+    const nama=String(d.get('nama')).trim(),harga=+d.get('hargaPerBulan'),kap=+d.get('kapasitas'),maps=String(d.get('mapsUrl')).trim();
+    if(!nama)return err(t('errReq'));if(!(harga>0))return err(t('errPrice'));if(!(kap>=1))return err(t('errCap'));if(maps&&!/^https:\/\//i.test(maps))return err(t('errMaps'));
+    const area=String(d.get('area')).trim()||d.get('wilayah');
+    const obj={nama,tipe:d.get('tipe'),wilayah:d.get('wilayah'),area,alamat:String(d.get('alamat')).trim()||area+', '+d.get('wilayah')+', Aceh (alamat simulasi)',mapsUrl:maps,hargaPerBulan:harga,depositBulan:+d.get('depositBulan')||0,luasM2:+d.get('luasM2')||1,kapasitas:kap,ketersediaan:d.get('ketersediaan'),pemilikId:d.get('pemilikId'),fasilitas:$$('[data-grp=mf]:checked',f).map(i=>i.value),aturan:$$('[data-grp=ma]:checked',f).map(i=>i.value),deskripsi:String(d.get('deskripsi')).trim(),imageUrl:String(d.get('imageUrl')).trim(),statusVerifikasi:d.get('statusVerifikasi')};
+    if(f.dataset.id){Object.assign(getL(f.dataset.id),obj)}else DB.listings.unshift({id:uid('L'),dibuat:today(),...obj});
+    persist('listings');closeModal();toast(t('dSaved'));render();
+  }
+  if(f.id==='oForm'){
+    e.preventDefault();const d=new FormData(f),nama=String(d.get('nama')).trim();
+    if(!nama){$('#fErr').textContent=t('errReq');return}
+    const obj={nama,jenis:d.get('jenis'),kontak:String(d.get('kontak')).trim()};
+    if(f.dataset.id)Object.assign(getO(f.dataset.id),obj);else DB.owners.push({id:uid('P'),...obj});
+    persist('owners');closeModal();toast(t('dSaved'));render();
+  }
+});
+
+/* ===== init ===== */
+applyI18n();render();
+</script>
+</body>
+</html>
